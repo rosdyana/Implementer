@@ -1,7 +1,7 @@
 {
   "name": "implementer",
-  "description": "An implementer subagent (Haiku, Sonnet or Opus, your choice) plus an /implementer:implement workflow that delegates an approved plan and then reviews the diff and runs the checks.",
-  "version": "1.3.0",
+  "description": "An implementer subagent (Haiku, Sonnet or Opus, your choice) plus an /implementer:implement workflow that delegates an approved plan, escalates to an advisor model when stuck, runs a tiered formal-verification step, and reviews the diff on the main model.",
+  "version": "1.4.0",
   "author": {
     "name": "rosdyana"
   },
@@ -13,7 +13,9 @@
     "haiku",
     "implementation",
     "workflow",
-    "cost"
+    "cost",
+    "advisor",
+    "formal-verification"
   ],
   "userConfig": {
     "model": {
@@ -26,6 +28,18 @@
         "opus"
       ],
       "default": "haiku"
+    },
+    "advisor_model": {
+      "type": "string",
+      "title": "Advisor model",
+      "description": "Model the implementer escalates to when it is stuck (ambiguous plan, repeated failure, unresolved verifier counterexample). Used when the native /advisor is not set. opus (Opus 5.5 today) is the default; off disables all advisor use by the plugin.",
+      "options": [
+        "opus",
+        "sonnet",
+        "fable",
+        "off"
+      ],
+      "default": "opus"
     }
   }
 }
